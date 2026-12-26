@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 258" role="img" aria-labelledby="t d">
+  <title id="t">보스가 쓸 수 있는 리롤 수와 '상' 단계를 이긴 비율</title>
+  <desc id="d">AI끼리 1,000판씩. 리롤 1번 52.8%, 리롤 2번 59.0%, 리롤 3번 66.4%, 리롤 5번 74.3%.</desc>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #191919; }
+    .head { font-size: 17px; font-weight: 700; }
+    .sub, .half { font-size: 13px; fill: #666666; }
+    .name, .value { font-size: 14px; }
+    .pick { font-weight: 700; }
+    .on { fill: #6757df; }
+    .off { fill: #b4b4b4; }
+    .base { stroke: #c2c2c2; stroke-width: 1; }
+    .ref { stroke: #666666; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  </style>
+  <rect width="480" height="258" fill="#ffffff"/>
+  <text class="head" x="16" y="28">보스가 쓸 수 있는 리롤 수와 '상' 단계를 이긴 비율</text>
+  <text class="sub" x="16" y="49">AI끼리 1,000판씩</text>
+  <text class="name" x="138" y="100" text-anchor="end">1번 (모두와 같음)</text>
+  <path class="off" d="M150 84H304.4a4 4 0 0 1 4 4V102a4 4 0 0 1 -4 4H150Z"/>
+  <text class="value" x="316.4" y="100">52.8%</text>
+  <text class="name" x="138" y="142" text-anchor="end">2번</text>
+  <path class="off" d="M150 126H323.0a4 4 0 0 1 4 4V144a4 4 0 0 1 -4 4H150Z"/>
+  <text class="value" x="335.0" y="142">59.0%</text>
+  <text class="name pick" x="138" y="184" text-anchor="end">3번 (정한 값)</text>
+  <path class="on" d="M150 168H345.2a4 4 0 0 1 4 4V186a4 4 0 0 1 -4 4H150Z"/>
+  <text class="value pick" x="357.2" y="184">66.4%</text>
+  <text class="name" x="138" y="226" text-anchor="end">5번</text>
+  <path class="off" d="M150 210H368.9a4 4 0 0 1 4 4V228a4 4 0 0 1 -4 4H150Z"/>
+  <text class="value" x="380.9" y="226">74.3%</text>
+  <line class="base" x1="150" y1="76" x2="150" y2="240"/>
+  <line class="ref" x1="300" y1="76" x2="300" y2="240"/>
+  <text class="half" x="300" y="70" text-anchor="middle">반반 50%</text>
+</svg>

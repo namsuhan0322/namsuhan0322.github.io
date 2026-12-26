@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 수 더 내다보게 했는데 거의 안 세졌다 — 남수한 개발 노트</title>
+<meta name="description" content="주사위 게임의 마지막 보스를 만들면서, 무엇이 보스를 정말 세게 하는지 AI끼리 붙여 재 본 기록입니다.">
+<link rel="canonical" href="https://namsuhan0322.github.io/posts/tika-duel-boss-ai/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="남수한 개발 노트">
+<meta property="og:title" content="한 수 더 내다보게 했는데 거의 안 세졌다">
+<meta property="og:description" content="주사위 게임의 마지막 보스를 만들면서, 무엇이 보스를 정말 세게 하는지 AI끼리 붙여 재 본 기록입니다.">
+<meta property="og:url" content="https://namsuhan0322.github.io/posts/tika-duel-boss-ai/">
+<meta property="og:image" content="https://namsuhan0322.github.io/posts/tika-duel-boss-ai/boss-start.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../">남수한 개발 노트</a><nav><a href="../../">글</a><a href="https://namsuhan0322.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">포트폴리오</a><a href="https://github.com/namsuhan0322" target="_blank" rel="noopener noreferrer">GitHub</a></nav></header>
+<main>
+<article class="wrap">
+<p class="meta"><b>틱타 듀얼</b> · 2026.12.26</p>
+<h1>한 수 더 내다보게 했는데 거의 안 세졌다</h1>
+<p class="lead">주사위 게임의 마지막 보스를 만들면서, 무엇이 보스를 정말 세게 하는지 AI끼리 붙여 재 본 기록입니다.</p>
+<p>주사위 게임 '틱타 듀얼'에 마지막 보스를 넣으면서 겪은 일입니다. 상대의 응수까지 내다보는 보스를 만들었는데, 바로 아래 단계 AI와 1만 판을 붙여 보니 거의 반반이었습니다. 보스를 세게 만든 것은 리롤을 두 번 더 준 것이었습니다.</p>
+<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/AycS8GkFvcI" title="틱타 듀얼의 보스 AI를 만든 과정을 1분 남짓으로 정리한 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></figure>
+<h2 id="s1">어떤 게임인가</h2>
+<p>틱타 듀얼은 유니티로 혼자 만들고 있는 1 대 1 주사위 게임입니다. 로스트아크의 미니게임 '티카투카'에서 모티브를 얻었습니다. 규칙은 짧습니다.</p>
+<ul>
+<li>각자 3줄 × 3칸짜리 판을 갖고, 차례마다 주사위를 하나 받아 원하는 줄에 놓습니다.</li>
+<li>한 줄에 같은 눈이 모이면 점수가 크게 오릅니다. 5가 하나면 5점, 둘이면 15점, 셋이면 25점입니다.</li>
+<li>받은 주사위와 같은 눈의 일반 주사위가 상대 판에 있으면, 놓는 대신 그 주사위를 쳐서 날릴 수 있습니다. 이것이 '알까기'입니다.</li>
+<li>알까기를 하면 보상으로 '실드' 주사위를 받습니다. 실드는 날아가지 않고, 상대 판에도 놓을 수 있어서 상대의 빈칸을 막는 데 씁니다.</li>
+<li>한 판에 한 번, 받은 주사위를 다시 굴릴 수 있습니다. 이것이 '리롤'입니다.</li>
+<li>3줄 중 2줄 이상에서 점수가 높은 쪽이 이깁니다.</li>
+</ul>
+<p>AI 상대는 하 · 중 · 상 세 단계가 있었고, 그 위에 보스를 올리기로 했습니다.</p>
+<h2 id="s2">보스에게 넣은 두 가지</h2>
+<p>처음 떠올린 보스는 '지금까지의 플레이어 패턴을 읽고 대처하는, 알파고 같은 느낌'이었습니다. 어떻게 만들지는 함께 작업하는 AI(Claude)와 정했습니다. AI가 내놓은 안은 한 수 더 내다보기, 버릇 읽기, 그리고 둘 다였습니다. AI는 둘 다를 추천했습니다. 한 수 더 내다보면 '상' 단계보다 분명히 세지고, 버릇을 읽으면 처음 생각대로 '읽고 대처하는' 모습이 보인다는 까닭이었습니다. 저도 둘 다 넣기로 했습니다.</p>
+<p><b>한 수 더 내다보기.</b> 보스는 둘 수 있는 수마다, 상대가 다음에 받을 눈 1~6과 그 눈으로 할 응수까지 따져 봅니다. '상' 단계도 알까기를 당할 위험은 따지지만, 상대의 응수까지 내다보지는 않습니다.</p>
+<p><b>버릇 읽기.</b> 플레이어가 알까기 기회를 얼마나 잡는지, 같은 눈을 모으는지, 실드로 상대를 막는지를 판을 넘겨 가며 세어 둡니다. 보스는 이 비율로 플레이어의 응수를 예상합니다.</p>
+<p>판이 유리한지는 '3줄 중 2줄 이상 이길 확률'을 어림해서 따집니다. 한 줄을 크게 이겨도 나머지 두 줄을 내주면 지는 게임이기 때문입니다.</p>
+<pre><code><i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++)
+{
+    <i class="c">// 지금 줄 점수 + 남은 칸에서 더 오를 점수의 예상</i>
+    <i class="k">double</i> a = Score(mine[i]) + Potential(mine[i]);
+    <i class="k">double</i> b = Score(theirs[i]) + Potential(theirs[i]);
+
+    <i class="c">// 빈칸이 많은 줄은 아직 모르는 줄 — 확률을 반반 쪽으로 당겨 둔다</i>
+    <i class="k">double</i> spread = <i class="n">3</i> + <i class="n">3</i> * (Empty(mine[i]) + Empty(theirs[i]));
+    p[i] = <i class="n">0.5</i> + <i class="n">0.5</i> * Math.Tanh((a - b) / spread);
+}
+
+<i class="c">// 3줄 중 2줄 이상 이길 확률 — 세 줄이 서로 상관없다고 치고 어림한다</i>
+<i class="k">double</i> win = p[<i class="n">0</i>] * p[<i class="n">1</i>] + p[<i class="n">0</i>] * p[<i class="n">2</i>] + p[<i class="n">1</i>] * p[<i class="n">2</i>]
+           - <i class="n">2</i> * p[<i class="n">0</i>] * p[<i class="n">1</i>] * p[<i class="n">2</i>];</code></pre>
+<p>실제 코드에서 이름을 줄이고, 총점을 조금 더하는 부분은 뺐습니다.</p>
+<h2 id="s3">1만 판을 돌려 봤더니</h2>
+<p>게임에 넣기 전에 시험용 보스를 만들어 '상' 단계와 1,000판씩 붙였습니다. 같은 주사위 순서로 선공만 바꿔 두 번씩 두게 하고, 비긴 판은 반 판 이긴 것으로 셌습니다.</p>
+<ul>
+<li>한 수 더 내다본 보스: <b>50.4%</b></li>
+<li>판을 보는 기준까지 '2줄 이상 이길 확률'로 바꾼 보스: <b>52.8%</b></li>
+</ul>
+<p>이 차이가 다시 나오는지 보려고 이 글을 쓰면서 1만 판씩 더 돌려 봤고, 50.4%와 51.8%가 나왔습니다. 한 수 더 내다본 것만으로는 여전히 반반이었고, 판을 보는 기준까지 바꿔야 조금 세졌습니다. 그래도 100판에 두 판쯤 더 이기는 정도입니다. '분명히 세진다'던 짐작과는 거리가 있었습니다.</p>
+<p>버릇 읽기는 효과를 확인하지 못했습니다. 판을 보는 기준을 바꾸기 전의 시험용 보스를 버릇이 서로 다른 AI 넷과 600판씩 붙여 봤는데, 읽기를 켜면 상대에 따라 승률이 1.2%p 내려가기도 하고 1.3%p 올라가기도 했습니다. 알까기를 아예 하지 않아 버릇이 가장 뚜렷한 '하' 단계를 상대로도 87.5%에서 88.0%가 되었을 뿐입니다.</p>
+<p>까닭은 주사위라고 봤습니다. 잘 두는 AI끼리 붙으면 승부의 대부분을 운이 정하고, 한 수를 더 읽어도 다음에 어떤 눈이 나올지는 알 수 없으니까요.</p>
+<h2 id="s4">똑똑함 대신 리롤</h2>
+<p>이번에도 AI가 세 가지 길을 내놓았습니다. 규칙은 그대로 두고 버릇을 읽는 모습만 보여 주기, 보스에게만 리롤을 더 주기, 규칙 안에서 더 세지는 계산을 계속 찾아보기. AI는 리롤을 더 주는 쪽을 추천했습니다. 확실히 세지고, 숫자 하나로 세기를 조절할 수 있다는 까닭이었습니다. 저도 그쪽으로 정했습니다.</p>
+<figure><img src="reroll-winrate.svg" alt="보스가 쓸 수 있는 리롤 수와 '상' 단계를 이긴 비율. 1번 52.8%, 2번 59.0%, 3번 66.4%, 5번 74.3%" width="480" height="258"></figure>
+<p>보스의 리롤은 3번입니다. '상' 단계 AI에게 리롤만 3번 줘도 63.2%가 나왔으니, 세진 몫은 대부분 리롤입니다.</p>
+<p>리롤을 더 자주 쓰게 하면 더 세질 것 같지만 결과는 반대였습니다. 다시 굴리는 기준을 낮출수록 승률이 64.5%, 61.2%, 55.6%로 떨어졌습니다. 아껴 쓰는 쪽이 셌습니다.</p>
+<p>버릇 읽기까지 켠 마지막 보스는 1,000판씩 붙인 시험에서 '하'를 93.2%, '중'을 92.6%, '상'을 67.2% 이겼습니다.</p>
+<h2 id="s5">특권은 숨기지 않았다</h2>
+<p>보스만 규칙이 다르면 억울할 수 있습니다. 그래서 판이 시작되면 보스가 먼저 밝힙니다.</p>
+<figure><img src="boss-start.jpg" alt="보스 판을 시작한 화면. 보스가 말풍선으로 리롤을 3번 쓴다고 말한다" width="1221" height="679"></figure>
+<p>버릇 읽기도 빼지 않았습니다. 승률에 보태는 몫은 확인하지 못했지만, &quot;알까기는 기회 20번 중 3번만 하셨죠.&quot;라고 보스가 말을 걸면 처음에 떠올린 '패턴을 읽는 보스'가 화면에 보입니다.</p>
+<h2 id="s6">아직 모르는 것</h2>
+<p>앞에서 비교한 승률은 모두 AI끼리 둔 결과입니다. 사람을 상대할 때 보스가 얼마나 센지, 사람에게는 버릇 읽기가 통하는지는 아직 재지 못했습니다. 봇의 버릇은 늘 같지만 사람은 그렇지 않으니, 결과가 다를 수도 있습니다.</p>
+<p>제가 직접 둬 본 느낌으로는 열 판에 네 판쯤 이깁니다. 정확히 센 숫자는 아닙니다.</p>
+<p>그럴듯한 짐작도 돌려 보기 전에는 짐작일 뿐이었습니다.</p>
+<p>틱타 듀얼은 <a href="https://namsuhan0322.github.io/Portfolio/play/tika-duel/" target="_blank" rel="noopener noreferrer">웹에서 바로 해 볼 수 있습니다</a>. AI를 이겨 포인트 13점을 모으면 보스가 열리고, AI를 고르는 창에서 <code>모두 열기</code>를 누르면 바로 만날 수 있습니다.</p>
+</article>
+</main>
+</body>
+</html>
