@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 262" role="img" aria-labelledby="t d">
+  <title id="t">반올림을 한 번 하나, 두 번 하나</title>
+  <desc id="d">세 자리까지만 적는 계산기로 3.3 곱하기 3.8 더하기 1.12를 계산한다. 이번 맥 시험판처럼 한 번에 하면 13.66을 반올림해 13.7이 된다. 웹 시험판처럼 따로 하면 12.54를 12.5로 반올림하고, 1.12를 더한 13.62를 다시 반올림해 13.6이 된다.</desc>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #191919; }
+    .head { font-size: 17px; font-weight: 700; }
+    .sub, .say { font-size: 13px; fill: #666666; }
+    .name { font-size: 15px; font-weight: 700; }
+    .calc { font-size: 14px; }
+    .out { font-size: 22px; font-weight: 700; fill: #6757df; }
+    .box { fill: #ffffff; stroke: #c2c2c2; stroke-width: 1.5; }
+    .go { fill: none; stroke: #8a8a8a; stroke-width: 1.5; }
+  </style>
+  <rect width="480" height="262" fill="#ffffff"/>
+  <text class="head" x="16" y="28">반올림을 한 번 하나, 두 번 하나</text>
+  <text class="sub" x="16" y="49">세 자리까지만 적는 계산기로 3.3 × 3.8 + 1.12</text>
+  <rect class="box" x="16" y="64" width="448" height="76" rx="8"/>
+  <text class="name" x="32" y="92">맥 시험판: 한 번에</text>
+  <text class="calc" x="32" y="120">3.3 × 3.8 + 1.12 = 13.66</text>
+  <path class="go" d="M322 102H350M345 97L351 102L345 107"/>
+  <text class="out" x="448" y="104" text-anchor="end">13.7</text>
+  <text class="say" x="448" y="126" text-anchor="end">반올림 1번</text>
+  <rect class="box" x="16" y="152" width="448" height="94" rx="8"/>
+  <text class="name" x="32" y="180">웹 시험판: 따로</text>
+  <text class="calc" x="32" y="206">3.3 × 3.8 = 12.54를 12.5로 반올림</text>
+  <text class="calc" x="32" y="229">12.5 + 1.12 = 13.62</text>
+  <path class="go" d="M322 199H350M345 194L351 199L345 204"/>
+  <text class="out" x="448" y="201" text-anchor="end">13.6</text>
+  <text class="say" x="448" y="223" text-anchor="end">반올림 2번</text>
+</svg>
