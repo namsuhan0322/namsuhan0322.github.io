@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" role="img" aria-labelledby="t d">
+  <title id="t">게임은 엔진만 부른다</title>
+  <desc id="d">위에서부터 게임, 엔진, 그리는 층, 기기 순서로 쌓은 그림. 그리는 층은 처음에 sokol, 나중에 웹과 PC에서는 직접 만든 것으로 바꿔 끼운다. 기기는 웹과 폰의 WebGL 2, PC의 Direct3D 11, 맥의 Metal.</desc>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #191919; }
+    .head { font-size: 17px; font-weight: 700; }
+    .sub, .say { font-size: 13px; fill: #666666; }
+    .name { font-size: 15px; font-weight: 700; }
+    .pick { font-size: 13px; font-weight: 700; fill: #6757df; }
+    .box { fill: #ffffff; stroke: #c2c2c2; stroke-width: 1.5; }
+    .swap { fill: #f4f2fd; stroke: #6757df; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .go { fill: none; stroke: #8a8a8a; stroke-width: 1.5; }
+  </style>
+  <rect width="480" height="350" fill="#ffffff"/>
+  <text class="head" x="16" y="28">게임은 엔진만 부른다</text>
+  <text class="sub" x="16" y="49">그리는 층은 게임을 고치지 않고 바꿔 끼운다</text>
+  <rect class="box" x="16" y="64" width="448" height="46" rx="8"/>
+  <text class="name" x="32" y="92">게임</text>
+  <text class="say" x="448" y="92" text-anchor="end">그려 줘, 소리 내 줘, 무슨 키가 눌렸어?</text>
+  <path class="go" d="M240 112V126M235 121L240 127L245 121"/>
+  <rect class="box" x="16" y="130" width="448" height="46" rx="8"/>
+  <text class="name" x="32" y="158">엔진</text>
+  <text class="say" x="448" y="158" text-anchor="end">창, 입력, 소리, 그리기를 같은 함수로</text>
+  <path class="go" d="M240 178V192M235 187L240 193L245 187"/>
+  <rect class="swap" x="16" y="196" width="448" height="62" rx="8"/>
+  <text class="name" x="32" y="232">그리는 층</text>
+  <text class="say" x="448" y="221" text-anchor="end">처음: 공개 라이브러리 sokol</text>
+  <text class="pick" x="448" y="243" text-anchor="end">나중: 직접 만든 것 (웹과 PC)</text>
+  <path class="go" d="M86 260V274M81 269L86 275L91 269M240 260V274M235 269L240 275L245 269M394 260V274M389 269L394 275L399 269"/>
+  <rect class="box" x="16" y="278" width="140" height="56" rx="8"/>
+  <text class="name" x="86" y="302" text-anchor="middle">웹, 폰</text>
+  <text class="say" x="86" y="322" text-anchor="middle">WebGL 2</text>
+  <rect class="box" x="170" y="278" width="140" height="56" rx="8"/>
+  <text class="name" x="240" y="302" text-anchor="middle">PC</text>
+  <text class="say" x="240" y="322" text-anchor="middle">Direct3D 11</text>
+  <rect class="box" x="324" y="278" width="140" height="56" rx="8"/>
+  <text class="name" x="394" y="302" text-anchor="middle">맥</text>
+  <text class="say" x="394" y="322" text-anchor="middle">Metal</text>
+</svg>
