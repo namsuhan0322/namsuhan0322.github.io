@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384" role="img" aria-labelledby="t d">
+  <title id="t">8점짜리 그림을 10칸에 늘려 그리면</title>
+  <desc id="d">화면의 열 칸이 저마다 한가운데에 오는 점의 색을 가져온다. 셋째 칸의 한가운데는 둘째 점과 셋째 점의 경계에, 여덟째 칸의 한가운데는 여섯째 점과 일곱째 점의 경계에 꼭 걸린다. 맥이 그린 공과, 경계에서 늘 뒤쪽 점을 고른 공을 견주면 100칸 가운데 7칸이 다르다.</desc>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #191919; }
+    .head { font-size: 17px; font-weight: 700; }
+    .sub, .num { font-size: 13px; fill: #666666; }
+    .name { font-size: 14px; font-weight: 700; }
+    .key { font-size: 13px; font-weight: 700; fill: #6757df; }
+    .box { fill: #ffffff; stroke: #c2c2c2; stroke-width: 1.5; }
+    .hit { fill: #efedfc; stroke: #6757df; stroke-width: 1.5; }
+    .go { stroke: #c2c2c2; stroke-width: 1.5; }
+    .edge { stroke: #6757df; stroke-width: 2.5; }
+    .ring { fill: none; stroke: #ff5a5a; stroke-width: 2; }
+    .diff { fill: #ff5a5a; }
+  </style>
+  <rect width="480" height="384" fill="#ffffff"/>
+  <text class="head" x="16" y="28">8점짜리 그림을 10칸에 늘려 그리면</text>
+  <text class="sub" x="16" y="49">칸마다 한가운데에 오는 점의 색을 가져온다</text>
+  <text class="sub" x="16" y="85">그림</text>
+  <text class="sub" x="16" y="137">화면</text>
+  <rect class="box" x="64" y="68" width="48" height="26"/>
+  <text class="num" x="88" y="86" text-anchor="middle">1</text>
+  <rect class="box" x="112" y="68" width="48" height="26"/>
+  <text class="num" x="136" y="86" text-anchor="middle">2</text>
+  <rect class="box" x="160" y="68" width="48" height="26"/>
+  <text class="num" x="184" y="86" text-anchor="middle">3</text>
+  <rect class="box" x="208" y="68" width="48" height="26"/>
+  <text class="num" x="232" y="86" text-anchor="middle">4</text>
+  <rect class="box" x="256" y="68" width="48" height="26"/>
+  <text class="num" x="280" y="86" text-anchor="middle">5</text>
+  <rect class="box" x="304" y="68" width="48" height="26"/>
+  <text class="num" x="328" y="86" text-anchor="middle">6</text>
+  <rect class="box" x="352" y="68" width="48" height="26"/>
+  <text class="num" x="376" y="86" text-anchor="middle">7</text>
+  <rect class="box" x="400" y="68" width="48" height="26"/>
+  <text class="num" x="424" y="86" text-anchor="middle">8</text>
+  <rect class="box" x="64" y="120" width="38.4" height="26"/>
+  <rect class="box" x="102.4" y="120" width="38.4" height="26"/>
+  <rect class="box" x="140.8" y="120" width="38.4" height="26"/>
+  <rect class="box" x="179.2" y="120" width="38.4" height="26"/>
+  <rect class="box" x="217.6" y="120" width="38.4" height="26"/>
+  <rect class="box" x="256" y="120" width="38.4" height="26"/>
+  <rect class="box" x="294.4" y="120" width="38.4" height="26"/>
+  <rect class="box" x="332.8" y="120" width="38.4" height="26"/>
+  <rect class="box" x="371.2" y="120" width="38.4" height="26"/>
+  <rect class="box" x="409.6" y="120" width="38.4" height="26"/>
+  <text class="num" x="83.2" y="138" text-anchor="middle">1</text>
+  <line class="go" x1="83.2" y1="95" x2="83.2" y2="119"/>
+  <text class="num" x="121.6" y="138" text-anchor="middle">2</text>
+  <line class="go" x1="121.6" y1="95" x2="121.6" y2="119"/>
+  <rect class="hit" x="140.8" y="120" width="38.4" height="26"/>
+  <text class="key" x="160" y="166" text-anchor="middle">경계에 걸림</text>
+  <text class="key" x="160" y="138" text-anchor="middle">3</text>
+  <line class="edge" x1="160" y1="68" x2="160" y2="119"/>
+  <text class="num" x="198.4" y="138" text-anchor="middle">4</text>
+  <line class="go" x1="198.4" y1="95" x2="198.4" y2="119"/>
+  <text class="num" x="236.8" y="138" text-anchor="middle">5</text>
+  <line class="go" x1="236.8" y1="95" x2="236.8" y2="119"/>
+  <text class="num" x="275.2" y="138" text-anchor="middle">6</text>
+  <line class="go" x1="275.2" y1="95" x2="275.2" y2="119"/>
+  <text class="num" x="313.6" y="138" text-anchor="middle">7</text>
+  <line class="go" x1="313.6" y1="95" x2="313.6" y2="119"/>
+  <rect class="hit" x="332.8" y="120" width="38.4" height="26"/>
+  <text class="key" x="352" y="166" text-anchor="middle">경계에 걸림</text>
+  <text class="key" x="352" y="138" text-anchor="middle">8</text>
+  <line class="edge" x1="352" y1="68" x2="352" y2="119"/>
+  <text class="num" x="390.4" y="138" text-anchor="middle">9</text>
+  <line class="go" x1="390.4" y1="95" x2="390.4" y2="119"/>
+  <text class="num" x="428.8" y="138" text-anchor="middle">10</text>
+  <line class="go" x1="428.8" y1="95" x2="428.8" y2="119"/>
+  <text class="name" x="64" y="204">맥이 그린 공</text>
+  <rect x="64" y="214" width="140" height="140" fill="#1a3366"/>
+  <path fill="#5adca0" d="M106 214h70v14h-70zM78 228h112v14h-112zM64 242h42v14h-42zM134 242h70v14h-70zM64 256h42v14h-42zM134 256h70v14h-70zM64 270h42v14h-42zM120 270h84v14h-84zM64 284h140v14h-140zM64 298h140v14h-140zM78 312h112v14h-112zM78 326h112v14h-112zM106 340h70v14h-70z"/>
+  <path fill="#dcffeb" d="M106 242h28v14h-28zM106 256h28v14h-28zM106 270h14v14h-14z"/>
+  <rect class="ring" x="93" y="215" width="12" height="12"/>
+  <rect class="ring" x="163" y="215" width="12" height="12"/>
+  <rect class="ring" x="93" y="243" width="12" height="12"/>
+  <rect class="ring" x="93" y="257" width="12" height="12"/>
+  <rect class="ring" x="93" y="271" width="12" height="12"/>
+  <rect class="ring" x="93" y="341" width="12" height="12"/>
+  <rect class="ring" x="163" y="341" width="12" height="12"/>
+  <text class="name" x="276" y="204">뒤쪽 점을 고른 공</text>
+  <rect x="276" y="214" width="140" height="140" fill="#1a3366"/>
+  <path fill="#5adca0" d="M304 214h70v14h-70zM290 228h112v14h-112zM276 242h28v14h-28zM346 242h70v14h-70zM276 256h28v14h-28zM346 256h70v14h-70zM276 270h28v14h-28zM332 270h84v14h-84zM276 284h140v14h-140zM276 298h140v14h-140zM290 312h112v14h-112zM290 326h112v14h-112zM304 340h70v14h-70z"/>
+  <path fill="#dcffeb" d="M304 242h42v14h-42zM304 256h42v14h-42zM304 270h28v14h-28z"/>
+  <rect class="ring" x="305" y="215" width="12" height="12"/>
+  <rect class="ring" x="375" y="215" width="12" height="12"/>
+  <rect class="ring" x="305" y="243" width="12" height="12"/>
+  <rect class="ring" x="305" y="257" width="12" height="12"/>
+  <rect class="ring" x="305" y="271" width="12" height="12"/>
+  <rect class="ring" x="305" y="341" width="12" height="12"/>
+  <rect class="ring" x="375" y="341" width="12" height="12"/>
+  <text class="sub" x="64" y="374">빨간 테두리가 서로 다른 7칸이다</text>
+</svg>

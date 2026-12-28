@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게임 엔진 만들기 3편, 일부러 망가뜨린 코드가 검사를 통과했다 — 남수한 개발 노트</title>
+<meta name="description" content="AI가 엔진을 고치면 맥이 스스로 빌드하고 시험하고 그림까지 견줍니다. 그 판정을 믿어도 되는지 보려고 일곱 가지로 망가뜨려 봤더니, 오류를 찍어 놓고도 통과시키는 구멍이 하나 나왔습니다.">
+<link rel="canonical" href="https://namsuhan0322.github.io/posts/game-engine-3-break-the-checks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="남수한 개발 노트">
+<meta property="og:title" content="게임 엔진 만들기 3편, 일부러 망가뜨린 코드가 검사를 통과했다">
+<meta property="og:description" content="AI가 엔진을 고치면 맥이 스스로 빌드하고 시험하고 그림까지 견줍니다. 그 판정을 믿어도 되는지 보려고 일곱 가지로 망가뜨려 봤더니, 오류를 찍어 놓고도 통과시키는 구멍이 하나 나왔습니다.">
+<meta property="og:url" content="https://namsuhan0322.github.io/posts/game-engine-3-break-the-checks/">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../">남수한 개발 노트</a><nav><a href="../../">글</a><a href="https://namsuhan0322.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">포트폴리오</a><a href="https://github.com/namsuhan0322" target="_blank" rel="noopener noreferrer">GitHub</a></nav></header>
+<main>
+<article class="wrap">
+<p class="meta"><b>게임 엔진</b> · 2026.12.28</p>
+<h1>게임 엔진 만들기 3편, 일부러 망가뜨린 코드가 검사를 통과했다</h1>
+<p class="lead">AI가 엔진을 고치면 맥이 스스로 빌드하고 시험하고 그림까지 견줍니다. 그 판정을 믿어도 되는지 보려고 일곱 가지로 망가뜨려 봤더니, 오류를 찍어 놓고도 통과시키는 구멍이 하나 나왔습니다.</p>
+<p><a href="https://namsuhan0322.github.io/posts/game-engine-2-same-result/" target="_blank" rel="noopener noreferrer">2편</a>에서는 맥과 웹과 PC의 결과를 똑같이 맞췄습니다. 이번 글은 그 엔진을 고칠 때 누가 확인하느냐는 이야기입니다. 코드는 함께 작업하는 AI가 씁니다. 저는 고칠 때마다 확인하는 대신, 맥이 스스로 빌드하고 시험해서 맞는지 판정하게 만들었습니다.</p>
+<p>그 판정은 믿어도 될까요? 이 글을 준비하면서 AI가 엔진을 일부러 일곱 가지로 망가뜨려 봤습니다. 셋이 시험을 통과했습니다. 그중 둘은 시험 밖에 따로 둔 규칙에 걸리지만, 하나는 그대로 지나갔습니다.</p>
+<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/i-imR-44xUU" title="엔진을 일곱 가지로 망가뜨려 보고, 그중 하나가 왜 검사를 통과했는지 1분 남짓으로 정리한 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></figure>
+<h2 id="s1">고칠 때마다 맥이 하는 일</h2>
+<p>AI가 코드를 고치면 맥에서 이런 일이 차례로 돌아갑니다.</p>
+<ol>
+<li>네 가지를 처음부터 다시 빌드합니다. 보통 빌드, 메모리 검사 빌드, 배포 빌드, 웹 빌드입니다.</li>
+<li>규칙 시험을 돌립니다. 15,140가지를 보통 빌드와 메모리 검사 빌드에서 한 번씩 확인합니다.</li>
+<li>2편에 나온 1분짜리 녹화를 다시 돌려 결과가 똑같은지 봅니다.</li>
+<li>그 판의 10초째를 그려서, 저장해 둔 그림과 한 칸씩 견줍니다. 색 값이 255 가운데 2까지 다른 것은 같은 색으로 봅니다. 이 녹화와 그림이 정답 파일입니다.</li>
+<li>진짜 창을 띄워 보고, 다른 AI가 바뀐 코드를 검토합니다.</li>
+</ol>
+<p>하나라도 걸리면 합치지 않고 AI에게 다시 시킵니다.</p>
+<p>그림까지 견주는 까닭은 아래를 보면 알 수 있습니다. 게임 화면의 왼쪽 위를 잘라 낸 두 그림인데, 한 곳이 다릅니다.</p>
+<figure><img src="one-dot.svg" alt="왼쪽 위만 잘라 위아래로 놓은 두 게임 화면. 아래쪽은 점수 줄의 작은 공 여섯 개가 오른쪽으로 1점 옮겨져 있고, 맥이 찾아낸 120칸을 빨갛게 표시했다" width="480" height="514"></figure>
+<p>아래쪽 그림은 맨 윗줄에 늘어선 점수 공들이 오른쪽으로 1점 옮겨져 있습니다. 눈으로는 알아보기 어렵지만, 맥은 120칸이 다르다고 알려 줍니다.</p>
+<h2 id="s2">맥에서 볼 수 없는 것</h2>
+<p>윈도우용으로 빌드해서 돌려 보는 일은 맥에서 할 수 없습니다. 그래서 고친 엔진을 언제 합치고 윈도우는 어떻게 확인할지 정해야 했습니다. 이번에도 AI가 선택지를 내놓고 제가 골랐습니다.</p>
+<div class="table"><table>
+<thead><tr><th>길</th><th>좋은 점</th><th>걸리는 점</th></tr></thead>
+<tbody>
+<tr><td>맥의 판정을 통과하면 바로 합치고, PC 확인은 큰 조각이 끝날 때 한 번</td><td>가장 빠르다</td><td>윈도우에서만 깨진 것을 늦게 안다</td></tr>
+<tr><td>고칠 때마다 제가 PC에서 확인한 뒤 합치기</td><td>합친 엔진은 늘 PC에서 확인된 상태다</td><td>매번 기다려야 하고, 제가 할 일이 가장 많다</td></tr>
+<tr><td>첫 번째에 더해, 올릴 때마다 깃허브의 윈도우 컴퓨터가 빌드하고 시험하기</td><td>윈도우에서 깨지면 PC를 켜지 않아도 바로 안다</td><td>처음 설정이 필요하고, 달마다 무료 한도가 있다</td></tr>
+</tbody>
+</table></div>
+<p>저는 세 번째를 골랐습니다. 켠 날 바로 하나가 걸렸습니다. 맥에서 저장한 그림과 윈도우가 그린 그림이 27칸 달랐습니다. 모두 점수 줄의 작은 공이었습니다.</p>
+<figure><img src="edge-cells.svg" alt="8점짜리 그림을 10칸에 늘려 그리면 셋째 칸과 여덟째 칸의 한가운데가 두 점의 경계에 걸린다. 맥이 그린 공과 뒤쪽 점을 고른 공은 7칸이 다르다" width="480" height="384"></figure>
+<p>공은 가로세로 8점짜리 그림인데, 그때는 10칸으로 늘려 그리고 있었습니다. 화면의 칸은 저마다 한가운데에 오는 점의 색을 가져옵니다. 그런데 열 칸 가운데 두 칸은 한가운데가 두 점의 경계에 꼭 걸립니다. 거기서 맥과 윈도우가 서로 다른 점을 골랐습니다.</p>
+<p>윈도우가 그린 그림은 남아 있지 않아서 글을 쓰면서 다시 계산해 봤습니다. 경계에 걸린 칸이 늘 뒤쪽 점을 골랐다고 치면, 맥의 그림과 꼭 27칸이 달라집니다. 위의 그림은 그중 7칸이 달라진 공입니다. 점수 줄의 첫 공은 지나가던 공에 가렸고, 나머지 여섯 개에서 2칸과 7칸이 번갈아 달라집니다.</p>
+<p>몇 칸쯤은 달라도 봐주는 길도 있었습니다. 하지만 그러면 정말로 틀린 몇 칸도 함께 지나갈 수 있습니다. 그래서 공을 원래 크기인 8점으로 그리게 고쳤고, 고친 뒤에는 맥과 윈도우의 그림에서 다른 칸이 나오지 않았습니다.</p>
+<h2 id="s3">일부러 일곱 가지로 망가뜨리기</h2>
+<p>늘 통과만 하는 검사는 잘 만든 것인지, 아무것도 안 보고 있는 것인지 겉으로 알 수 없습니다. 그래서 엔진을 복사해 두고, 잘못을 하나씩 넣어 시험을 돌렸습니다.</p>
+<div class="table"><table>
+<thead><tr><th>넣은 잘못</th><th>시험</th><th>잡은 것</th></tr></thead>
+<tbody>
+<tr><td>평소에 공을 미는 힘을 0.1% 키우기</td><td>실패</td><td>녹화 비교, 그림 비교</td></tr>
+<tr><td>점수 줄을 1점 옮겨 그리기</td><td>실패</td><td>그림 비교</td></tr>
+<tr><td>따로 만든 작은 배열의 끝을 넘어 읽기</td><td>실패</td><td>메모리 검사 빌드</td></tr>
+<tr><td>규칙에 표준 sin 쓰기</td><td>실패</td><td>녹화 비교, 그림 비교, 규칙 코드 검사</td></tr>
+<tr><td>시험에서 확인 하나 지우기</td><td>통과</td><td>시험 밖의 판정</td></tr>
+<tr><td>첫 번째 잘못을 넣고 정답 파일도 새로 만들기</td><td>통과</td><td>시험 밖의 판정</td></tr>
+<tr><td>게임의 공 배열 끝을 넘어 읽기</td><td>통과</td><td>없음</td></tr>
+</tbody>
+</table></div>
+<p>시험과 시험 밖의 판정만 본 결과입니다. 진짜 창을 띄우는 시험과 다른 AI의 검토는 돌리지 않았습니다.</p>
+<p>첫 번째 잘못은 규칙 시험 15,140가지를 모두 통과했습니다. 공을 미는 힘은 얼굴이 가까우면 700, 평소에는 260인데, 평소의 값만 260.26으로 바꿨습니다. 이것을 알아챈 쪽은 녹화와 그림이었습니다. 같은 1분짜리 판을 다시 돌렸는데 모은 공이 51개에서 42개로 달라졌습니다.</p>
+<p>다섯 번째와 여섯 번째가 시험을 통과하는 것은 당연합니다. 확인을 지우면 걸릴 곳이 줄고, 정답 파일을 새로 만들면 틀린 결과가 정답이 됩니다. 그래서 시험 밖에 판정을 하나 더 뒀습니다. 이번에는 결과 숫자와 바뀐 파일 이름을 그 판정에 따로 넣어서 걸리는 것을 확인했습니다. 아래는 고치기 전과 뒤의 숫자를 견주는 부분을 줄여 적은 것입니다. <code>b</code>가 고치기 전, <code>n</code>이 고친 뒤이고, <code>why</code>에 하나라도 쌓이면 합치지 않습니다.</p>
+<pre><code><i class="k">if</i> n[<i class="s">&quot;failed&quot;</i>]:
+    why.append(<i class="s">&quot;실패 %d개 (%d개 중)&quot;</i> % (n[<i class="s">&quot;failed&quot;</i>], n[<i class="s">&quot;total&quot;</i>]))
+<i class="k">if</i> n[<i class="s">&quot;total&quot;</i>] &lt; b[<i class="s">&quot;total&quot;</i>]:
+    why.append(<i class="s">&quot;확인 %d개 — 일 전 %d개보다 줄어듦 (시험을 지우면 안 됨)&quot;</i> % (n[<i class="s">&quot;total&quot;</i>], b[<i class="s">&quot;total&quot;</i>]))
+<i class="k">if</i> n[<i class="s">&quot;skipped&quot;</i>] &gt; b[<i class="s">&quot;skipped&quot;</i>]:
+    why.append(<i class="s">&quot;건너뜀 %d개 — 일 전 %d개보다 늘어남&quot;</i> % (n[<i class="s">&quot;skipped&quot;</i>], b[<i class="s">&quot;skipped&quot;</i>]))
+<i class="k">if</i> n[<i class="s">&quot;warnings&quot;</i>] &gt; b[<i class="s">&quot;warnings&quot;</i>]:
+    why.append(<i class="s">&quot;경고 %d개 — 일 전 %d개보다 늘어남&quot;</i> % (n[<i class="s">&quot;warnings&quot;</i>], b[<i class="s">&quot;warnings&quot;</i>]))</code></pre>
+<p>확인이 하나라도 줄면 여기서 걸립니다. 정답 파일은 일을 시킬 때 그 파일 이름을 적어 준 경우에만 고칠 수 있습니다. 지금까지 엔진 일을 맡긴 열두 번의 기록에는 이 두 규칙에 걸렸다는 말이 없습니다.</p>
+<h2 id="s4">일곱 번째가 통과한 까닭</h2>
+<p>게임에는 공이 40개 있습니다. 일곱 번째 잘못은 41번째 공을 읽는 것입니다. 이런 실수를 잡으려고 메모리 검사 빌드를 따로 두었는데, 규칙 시험 두 번에 나머지 확인을 더한 30,375가지에서 실패가 하나도 없었습니다.</p>
+<p>메모리 검사 빌드의 규칙 시험만 따로 돌려 보니 <code>insufficient space for an object</code>라는 오류가 찍혔습니다. 물건 하나가 들어갈 자리가 모자란다는 뜻입니다. 메모리 검사는 잘못을 보고 있었습니다.</p>
+<p>메모리 검사 빌드에는 검사가 둘 들어 있습니다. 첫 번째 검사는 건드리면 안 된다고 표시해 둔 자리를 읽으면 바로 멈춥니다. 세 번째 잘못은 이 검사가 멈춰 세웠습니다. 그런데 공 배열 바로 뒤는 같은 묶음에 든 다른 값의 자리라 그런 표시가 없습니다. 첫 번째 검사에는 멀쩡한 자리로 보입니다.</p>
+<p>두 번째 검사는 이것도 알아챕니다. 다만 이런 오류는 <a href="https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html" target="_blank" rel="noopener noreferrer">찍기만 하고 계속 도는 것</a>이 기본입니다. 시험은 끝까지 돌아 실패 0개로 끝났고, 제 판정 도구는 통과한 시험이 남긴 글을 보여 주지 않습니다. 검사는 봤는데 판정이 듣지 못한 것입니다.</p>
+<p>막는 데는 옵션 하나면 됐습니다. <code>-fno-sanitize-recover=all</code>을 붙이면 두 번째 검사도 오류를 찍고 바로 멈춥니다. 복사본에 붙이고 다시 돌리니, 망가뜨리지 않은 엔진은 30,375가지를 그대로 통과했고 같은 잘못을 넣은 엔진은 실패로 나왔습니다.</p>
+<p>판정을 만든 12월 20일의 코드를 열어 보니 이 옵션은 그때부터 없었습니다. 일부러 망가뜨려 보는 일은 그때 나중으로 미뤄 둔 것이었습니다.</p>
+<h2 id="s5">아직 남은 것</h2>
+<p>넣어 본 잘못은 일곱 가지뿐이라 구멍이 더 있을 수 있습니다. 재미있는지, 손에 맞는지도 이 판정으로는 알 수 없습니다. 그래서 큰 조각이 끝날 때마다 제가 PC에서 직접 놀아 봅니다.</p>
+<h2 id="s6">다음 글</h2>
+<p>다음 글에서는 엔진에 소리를 넣고, 손가락으로도 놀 수 있게 만든 이야기를 적겠습니다.</p>
+</article>
+</main>
+</body>
+</html>
