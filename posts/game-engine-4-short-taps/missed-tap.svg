@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 262" role="img" aria-labelledby="t d">
+  <title id="t">화면이 0.1초마다 한 번만 그려지면</title>
+  <desc id="d">가로는 시간이고 세로줄은 화면이 그려지는 때다. 3걸음짜리 톡은 두 세로줄 사이에 닿았다 떨어지고, 5걸음짜리 톡은 세로줄 하나에 걸린다. 지금 눌려 있나만 보면 앞의 톡을 놓치고, 표시를 남기면 둘 다 본다.</desc>
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; fill: #191919; }
+    .head { font-size: 17px; font-weight: 700; }
+    .sub { font-size: 13px; fill: #666666; }
+    .over { paint-order: stroke; stroke: #ffffff; stroke-width: 6; stroke-linejoin: round; }
+    .name { font-size: 14px; font-weight: 700; }
+    .key { font-size: 13px; font-weight: 700; fill: #6757df; }
+    .bad { font-size: 13px; font-weight: 700; fill: #d93838; }
+    .go { stroke: #d6d6d6; stroke-width: 1.5; }
+    .tap { fill: #191919; }
+    .dot { fill: #6757df; }
+    .miss { stroke: #d93838; stroke-width: 3; stroke-linecap: round; }
+  </style>
+  <rect width="480" height="262" fill="#ffffff"/>
+  <text class="head" x="16" y="28">화면이 0.1초마다 한 번만 그려지면</text>
+  <text class="sub" x="16" y="49">세로줄은 화면이 그려지는 때 · 제 아이폰 녹화의 34초 언저리</text>
+  <line class="go" x1="115.5" y1="74" x2="115.5" y2="236"/>
+  <line class="go" x1="136.5" y1="74" x2="136.5" y2="236"/>
+  <line class="go" x1="157.5" y1="74" x2="157.5" y2="236"/>
+  <line class="go" x1="178.5" y1="74" x2="178.5" y2="236"/>
+  <line class="go" x1="199.5" y1="74" x2="199.5" y2="236"/>
+  <line class="go" x1="220.5" y1="74" x2="220.5" y2="236"/>
+  <line class="go" x1="241.5" y1="74" x2="241.5" y2="236"/>
+  <line class="go" x1="262.5" y1="74" x2="262.5" y2="236"/>
+  <line class="go" x1="283.5" y1="74" x2="283.5" y2="236"/>
+  <line class="go" x1="304.5" y1="74" x2="304.5" y2="236"/>
+  <line class="go" x1="325.5" y1="74" x2="325.5" y2="236"/>
+  <line class="go" x1="346.5" y1="74" x2="346.5" y2="236"/>
+  <line class="go" x1="367.5" y1="74" x2="367.5" y2="236"/>
+  <line class="go" x1="388.5" y1="74" x2="388.5" y2="236"/>
+  <line class="go" x1="409.5" y1="74" x2="409.5" y2="236"/>
+  <line class="go" x1="430.5" y1="74" x2="430.5" y2="236"/>
+  <line class="go" x1="451.5" y1="74" x2="451.5" y2="236"/>
+  <text class="name" x="16" y="97">손가락</text>
+  <text class="name" x="16" y="165">지금만 볼 때</text>
+  <text class="name" x="16" y="219">표시를 남길 때</text>
+  <rect class="tap" x="143.5" y="84" width="10.5" height="16" rx="3"/>
+  <text class="sub over" x="148.8" y="120" text-anchor="middle">3걸음</text>
+  <rect class="tap" x="423.5" y="84" width="17.5" height="16" rx="3"/>
+  <text class="sub over" x="432.2" y="120" text-anchor="middle">5걸음</text>
+  <path class="miss" d="M151.5 154l12 12M163.5 154l-12 12"/>
+  <text class="bad over" x="170.5" y="165">놓침</text>
+  <circle class="dot" cx="430.5" cy="160" r="7"/>
+  <text class="key over" x="443.5" y="165">봄</text>
+  <circle class="dot" cx="157.5" cy="214" r="7"/>
+  <text class="key over" x="170.5" y="219">봄</text>
+  <circle class="dot" cx="430.5" cy="214" r="7"/>
+  <text class="key over" x="443.5" y="219">봄</text>
+</svg>
